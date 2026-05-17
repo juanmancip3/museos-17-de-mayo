@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta de Museos Bogotá · La Candelaria</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg-1: #0a0e27;
+    --bg-2: #1a1d3a;
+    --bg-3: #2d1b4e;
+    --accent: #ffd700;
+    --accent-2: #ff6b9d;
+    --accent-3: #4ecdc4;
+    --accent-4: #95e1d3;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.65);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --completed: #4ecdc4;
+    --selfie: #ff6b9d;
+  }
+  
+  html, body {
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    overflow-x: hidden;
+  }
+  
+  .bg-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .star { position: absolute; background: white; border-radius: 50%; opacity: 0; animation: twinkle 4s infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 0.8; transform: scale(1); } }
+  
+  .gradient-orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.4; pointer-events: none; z-index: 0; animation: float 20s ease-in-out infinite; }
+  .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, var(--accent-2), transparent); top: -10%; left: -10%; }
+  .orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-3), transparent); bottom: -20%; right: -10%; animation-delay: -7s; }
+  .orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--accent), transparent); top: 40%; left: 50%; animation-delay: -14s; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(50px, -30px) scale(1.1); } 66% { transform: translate(-30px, 40px) scale(0.95); } }
+  
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px 32px 80px; position: relative; z-index: 1; }
+  
+  header { text-align: center; margin-bottom: 40px; animation: fadeInDown 0.8s ease-out; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  
+  header .pretitle { font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
+  header h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradientShift 8s ease-in-out infinite; }
+  @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  header .subtitle { font-size: 1.05rem; color: var(--text-dim); max-width: 600px; margin: 0 auto; }
+  
+  .maps-hero { display: flex; justify-content: center; margin-bottom: 36px; animation: fadeInUp 0.8s ease-out 0.15s backwards; }
+  .maps-hero-btn { display: inline-flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #4285F4 0%, #34A853 50%, #FBBC05 100%); background-size: 200% 200%; color: white; padding: 16px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; box-shadow: 0 10px 40px rgba(66, 133, 244, 0.4), 0 0 20px rgba(52, 168, 83, 0.2); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; animation: gradientShift 6s ease-in-out infinite; }
+  .maps-hero-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transform: translateX(-100%); transition: transform 0.6s ease; }
+  .maps-hero-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 15px 50px rgba(66, 133, 244, 0.55), 0 0 30px rgba(52, 168, 83, 0.3); }
+  .maps-hero-btn:hover::before { transform: translateX(100%); }
+  .maps-hero-btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+  
+  .progress-section { background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--card-border); border-radius: 24px; padding: 28px 36px; margin-bottom: 40px; animation: fadeInUp 0.8s ease-out 0.2s backwards; }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 16px; }
+  .progress-title { font-size: 1.1rem; font-weight: 600; }
+  .progress-stats { display: flex; gap: 24px; font-size: 0.9rem; color: var(--text-dim); }
+  .stat { display: flex; align-items: center; gap: 8px; }
+  .stat-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .stat-dot.museums { background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+  .stat-dot.selfies { background: var(--selfie); box-shadow: 0 0 10px var(--selfie); }
+  .progress-bar-wrap { height: 12px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; position: relative; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent-3) 0%, var(--accent-4) 50%, var(--selfie) 100%); border-radius: 999px; transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 0 20px rgba(78, 205, 196, 0.5); position: relative; overflow: hidden; }
+  .progress-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); animation: shimmer 2s infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .progress-text { margin-top: 12px; text-align: center; font-size: 0.95rem; color: var(--text-dim); }
+  .progress-text strong { color: var(--text); font-size: 1.1rem; }
+  
+  .section-header { display: flex; align-items: center; gap: 16px; margin: 50px 0 28px; animation: fadeIn 0.6s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .section-header h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.5px; }
+  .section-header .badge { background: var(--card-bg); border: 1px solid var(--card-border); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; color: var(--text-dim); }
+  .section-header .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--card-border), transparent); }
+  
+  .museums-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  
+  .museum-card, .selfie-card { background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--card-border); border-radius: 20px; padding: 24px; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; animation: cardIn 0.6s ease-out backwards; display: flex; flex-direction: column; }
+  .museum-card:nth-child(1) { animation-delay: 0.05s; }
+  .museum-card:nth-child(2) { animation-delay: 0.1s; }
+  .museum-card:nth-child(3) { animation-delay: 0.15s; }
+  .museum-card:nth-child(4) { animation-delay: 0.2s; }
+  .museum-card:nth-child(5) { animation-delay: 0.25s; }
+  .museum-card:nth-child(6) { animation-delay: 0.3s; }
+  .museum-card:nth-child(7) { animation-delay: 0.35s; }
+  .museum-card:nth-child(8) { animation-delay: 0.4s; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  
+  .museum-card::before, .selfie-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-3), var(--accent-4)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .museum-card:hover, .selfie-card:hover { transform: translateY(-6px); border-color: rgba(78, 205, 196, 0.4); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(78, 205, 196, 0.15); }
+  .museum-card:hover::before, .selfie-card:hover::before { transform: scaleX(1); }
+  .museum-card.completed { background: rgba(78, 205, 196, 0.08); border-color: rgba(78, 205, 196, 0.4); }
+  .museum-card.completed::before { transform: scaleX(1); background: linear-gradient(90deg, var(--completed), var(--accent-4)); }
+  
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .card-number { width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 215, 0, 0.15); border: 1px solid rgba(255, 215, 0, 0.3); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent); font-size: 0.95rem; flex-shrink: 0; transition: all 0.3s ease; }
+  .museum-card.completed .card-number { background: var(--completed); border-color: var(--completed); color: var(--bg-1); transform: rotate(360deg); }
+  
+  .checkbox { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; flex-shrink: 0; background: rgba(0, 0, 0, 0.2); }
+  .museum-card.completed .checkbox { background: var(--completed); border-color: var(--completed); }
+  .selfie-card.completed .checkbox { background: var(--selfie); border-color: var(--selfie); }
+  .checkbox svg { width: 16px; height: 16px; stroke: white; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.4s ease 0.1s; }
+  .museum-card.completed .checkbox svg, .selfie-card.completed .checkbox svg { stroke-dashoffset: 0; }
+  
+  .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; transition: color 0.3s ease; cursor: pointer; }
+  .museum-card.completed .card-title { color: var(--completed); }
+  
+  .card-meta { display: flex; gap: 12px; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-dim); flex-wrap: wrap; cursor: pointer; }
+  .card-meta span { display: flex; align-items: center; gap: 5px; }
+  
+  .card-info { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; padding-top: 14px; border-top: 1px solid var(--card-border); flex-grow: 1; cursor: pointer; }
+  .card-info strong { color: var(--accent-4); font-weight: 600; }
+  
+  .maps-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 9px 16px; background: rgba(66, 133, 244, 0.15); border: 1px solid rgba(66, 133, 244, 0.3); border-radius: 999px; color: #8ab4f8; text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: all 0.3s ease; align-self: flex-start; }
+  .maps-link:hover { background: rgba(66, 133, 244, 0.3); border-color: rgba(66, 133, 244, 0.7); color: white; transform: translateX(4px); }
+  .maps-link svg { width: 14px; height: 14px; }
+  
+  .selfies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .selfie-card { background: linear-gradient(135deg, rgba(255, 107, 157, 0.08) 0%, rgba(255, 215, 0, 0.05) 100%); border: 1px solid rgba(255, 107, 157, 0.2); }
+  .selfie-card::before { background: linear-gradient(90deg, var(--selfie), var(--accent)); }
+  .selfie-card:hover { border-color: rgba(255, 107, 157, 0.5); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 107, 157, 0.2); }
+  .selfie-card.completed { background: linear-gradient(135deg, rgba(255, 107, 157, 0.15) 0%, rgba(255, 215, 0, 0.1) 100%); border-color: var(--selfie); }
+  .selfie-card.completed::before { transform: scaleX(1); }
+  .selfie-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 107, 157, 0.2); border: 1px solid rgba(255, 107, 157, 0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 1.5rem; transition: all 0.4s ease; }
+  .selfie-card.completed .selfie-icon { background: var(--selfie); border-color: var(--selfie); transform: rotate(-15deg) scale(1.1); }
+  .selfie-card .card-title { font-size: 1.1rem; }
+  .selfie-card.completed .card-title { color: var(--selfie); }
+  .selfie-card .card-subtitle { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px; cursor: pointer; }
+  .selfie-card .maps-link { background: rgba(255, 107, 157, 0.15); border-color: rgba(255, 107, 157, 0.3); color: #ffadc7; }
+  .selfie-card .maps-link:hover { background: rgba(255, 107, 157, 0.3); border-color: rgba(255, 107, 157, 0.7); color: white; }
+  
+  .reset-section { text-align: center; margin-top: 60px; }
+  .reset-btn { background: transparent; border: 1px solid var(--card-border); color: var(--text-dim); padding: 12px 28px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; font-family: inherit; }
+  .reset-btn:hover { border-color: var(--accent-2); color: var(--accent-2); background: rgba(255, 107, 157, 0.05); }
+  
+  .celebration { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+  .confetti { position: absolute; width: 10px; height: 10px; opacity: 0; }
+  
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px 60px; }
+    header h1 { font-size: 2.2rem; }
+    .progress-section { padding: 20px 24px; }
+    .progress-stats { font-size: 0.8rem; gap: 16px; }
+    .maps-hero-btn { padding: 14px 24px; font-size: 0.9rem; }
+  }
+  
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--card-border); padding: 14px 24px; border-radius: 999px; font-size: 0.9rem; opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1000; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="bg-stars" id="stars"></div>
+<div class="gradient-orb orb-1"></div>
+<div class="gradient-orb orb-2"></div>
+<div class="gradient-orb orb-3"></div>
+
+<div class="container">
+  
+  <header>
+    <div class="pretitle">Bogotá · La Candelaria</div>
+    <h1>Ruta de Museos</h1>
+    <p class="subtitle">8 museos + 3 selfies obligatorios. Marca tu progreso y se guarda automáticamente.</p>
+  </header>
+  
+  <div class="maps-hero">
+    <a href="https://www.google.com/maps/dir/Museo+Nacional+de+Colombia,+Bogot%C3%A1/Casa+Museo+Quinta+de+Bol%C3%ADvar,+Bogot%C3%A1/Museo+del+Oro,+Bogot%C3%A1/Museo+Botero,+Bogot%C3%A1/Museo+de+la+Independencia+Casa+del+Florero,+Bogot%C3%A1/Museo+Santa+Clara,+Bogot%C3%A1/Museo+de+La+Salle,+Bogot%C3%A1/Museo+Colonial,+Bogot%C3%A1/data=!4m2!4m1!3e2" target="_blank" rel="noopener" class="maps-hero-btn">
+      <svg viewBox="0 0 24 24" fill="white">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      <span>Abrir ruta completa en Google Maps</span>
+    </a>
+  </div>
+  
+  <div class="progress-section">
+    <div class="progress-header">
+      <div class="progress-title">Tu progreso</div>
+      <div class="progress-stats">
+        <div class="stat"><span class="stat-dot museums"></span><span id="museums-count">0 / 8 museos</span></div>
+        <div class="stat"><span class="stat-dot selfies"></span><span id="selfies-count">0 / 3 selfies</span></div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+    </div>
+    <div class="progress-text"><strong id="progress-percent">0%</strong> completado</div>
+  </div>
+  
+  <div class="section-header">
+    <h2>Museos</h2>
+    <div class="badge">Ruta optimizada</div>
+    <div class="line"></div>
+  </div>
+  
+  <div class="museums-grid" id="museums-grid"></div>
+  
+  <div class="section-header">
+    <h2>Selfies obligatorios</h2>
+    <div class="badge">Carrera</div>
+    <div class="line"></div>
+  </div>
+  
+  <div class="selfies-grid" id="selfies-grid"></div>
+  
+  <div class="reset-section">
+    <button class="reset-btn" id="reset-btn">Reiniciar todo el progreso</button>
+  </div>
+  
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="celebration" id="celebration"></div>
+
+<script>
+  const museums = [
+    { id: 'm1', num: 1, title: 'Museo Nacional de Colombia', time: '9:00 AM', duration: '1h 15min', info: 'Inicio de la ruta. Miércoles 3-5 PM entrada gratis.', maps: 'https://www.google.com/maps/place/Museo+Nacional+de+Colombia/@4.6156087,-74.0686072,17z' },
+    { id: 'm2', num: 2, title: 'Casa Museo Quinta de Bolívar', time: '10:30 AM', duration: '45 min', info: 'Tomar <strong>SITP por Cra. 7 sur</strong> (~2.5 km). Casa histórica de Bolívar con jardines.', maps: 'https://www.google.com/maps/place/Museo+Quinta+de+Bol%C3%ADvar/@4.6024553,-74.063004,17z' },
+    { id: 'm3', num: 3, title: 'Museo del Oro', time: '11:45 AM', duration: '1h 30min', info: 'Bajada a pie ~15 min cuesta abajo. Imperdible. Buena zona para almorzar.', maps: 'https://www.google.com/maps/place/Museo+del+Oro/@4.6019128,-74.0720411,17z' },
+    { id: 'm4', num: 4, title: 'Manzana Cultural - Banco de la República', time: '1:45 PM', duration: '1h', info: '5 min a pie. Incluye <strong>Museo Botero</strong>, Casa de Moneda y Colección de Arte. <strong>GRATIS</strong>.', maps: 'https://www.google.com/maps/place/Museo+Botero/@4.5970278,-74.0738889,17z' },
+    { id: 'm5', num: 5, title: 'Casa del Florero - Museo de la Independencia', time: '3:00 PM', duration: '30 min', info: '3 min a pie. Visita rápida. Abre hasta 5 PM.', maps: 'https://www.google.com/maps/place/Museo+de+la+Independencia+Casa+del+Florero/@4.5982493,-74.0752738,17z' },
+    { id: 'm6', num: 6, title: 'Museo Santa Clara', time: '3:35 PM', duration: '25 min', info: '3 min cruzando Plaza de Bolívar. <strong>Cierra 4:30 PM</strong>.', maps: 'https://www.google.com/maps/place/Museo+Santa+Clara/@4.5969778,-74.0773202,17z' },
+    { id: 'm7', num: 7, title: 'Museo de La Salle', time: '4:05 PM', duration: '25 min', info: '7 min subiendo. Cierra 5 PM entre semana. Sábados solo hasta 1 PM.', maps: 'https://www.google.com/maps/place/Museo+de+La+Salle+Bogot%C3%A1/@4.5947934,-74.07095,17z' },
+    { id: 'm8', num: 8, title: 'Museo Colonial', time: '4:35 PM', duration: '30 min', info: '<strong>FINAL</strong>. 5 min bajando. ⚠️ Cierra 4:30 PM - llegar antes.', maps: 'https://www.google.com/maps/place/Museo+Colonial/@4.5967309,-74.0751685,17z' }
+  ];
+  
+  const selfies = [
+    { id: 's1', icon: '📸', title: 'Fachada Biblioteca Nacional', subtitle: 'Cl. 24 #5-60', maps: 'https://www.google.com/maps/place/Biblioteca+Nacional+de+Colombia/@4.6131,-74.0709,17z' },
+    { id: 's2', icon: '🤳', title: 'Monumento Simón Bolívar', subtitle: 'Parque de los Periodistas', maps: 'https://www.google.com/maps/place/Parque+de+los+Periodistas/@4.6035,-74.0700,17z' },
+    { id: 's3', icon: '📷', title: 'Monumento Simón Bolívar', subtitle: 'Plaza de Bolívar', maps: 'https://www.google.com/maps/place/Plaza+de+Bol%C3%ADvar/@4.5981,-74.0760,17z' }
+  ];
+  
+  const STORAGE_KEY = 'ruta_museos_bogota_v1';
+  let state = loadState();
+  
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch(e) { console.warn('No se pudo cargar', e); }
+    return { completed: {} };
+  }
+  
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e) { console.warn('No se pudo guardar', e); }
+  }
+  
+  const mapsIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
+  
+  function renderMuseums() {
+    const grid = document.getElementById('museums-grid');
+    grid.innerHTML = museums.map(m => `
+      <div class="museum-card ${state.completed[m.id] ? 'completed' : ''}" data-id="${m.id}">
+        <div class="card-top">
+          <div class="card-number">${m.num}</div>
+          <div class="checkbox">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+        </div>
+        <div class="card-title">${m.title}</div>
+        <div class="card-meta">
+          <span>🕐 ${m.time}</span>
+          <span>⏱ ${m.duration}</span>
+        </div>
+        <div class="card-info">${m.info}</div>
+        <a href="${m.maps}" target="_blank" rel="noopener" class="maps-link">
+          ${mapsIcon}<span>Abrir en Maps</span>
+        </a>
+      </div>
+    `).join('');
+  }
+  
+  function renderSelfies() {
+    const grid = document.getElementById('selfies-grid');
+    grid.innerHTML = selfies.map(s => `
+      <div class="selfie-card ${state.completed[s.id] ? 'completed' : ''}" data-id="${s.id}">
+        <div class="card-top">
+          <div class="selfie-icon">${s.icon}</div>
+          <div class="checkbox">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+        </div>
+        <div class="card-title">${s.title}</div>
+        <div class="card-subtitle">${s.subtitle}</div>
+        <a href="${s.maps}" target="_blank" rel="noopener" class="maps-link">
+          ${mapsIcon}<span>Abrir en Maps</span>
+        </a>
+      </div>
+    `).join('');
+  }
+  
+  function updateProgress() {
+    const totalMuseums = museums.length;
+    const totalSelfies = selfies.length;
+    const total = totalMuseums + totalSelfies;
+    
+    const completedMuseums = museums.filter(m => state.completed[m.id]).length;
+    const completedSelfies = selfies.filter(s => state.completed[s.id]).length;
+    const completedTotal = completedMuseums + completedSelfies;
+    
+    const percent = Math.round((completedTotal / total) * 100);
+    
+    document.getElementById('museums-count').textContent = `${completedMuseums} / ${totalMuseums} museos`;
+    document.getElementById('selfies-count').textContent = `${completedSelfies} / ${totalSelfies} selfies`;
+    document.getElementById('progress-bar').style.width = percent + '%';
+    document.getElementById('progress-percent').textContent = percent + '%';
+    
+    if (completedTotal === total) celebrate();
+  }
+  
+  function toggleItem(id) {
+    const wasCompleted = !!state.completed[id];
+    state.completed[id] = !wasCompleted;
+    saveState();
+    
+    const card = document.querySelector(`[data-id="${id}"]`);
+    if (state.completed[id]) {
+      card.classList.add('completed');
+      showToast('¡Punto marcado!');
+      sparkle(card);
+    } else {
+      card.classList.remove('completed');
+      showToast('Punto desmarcado');
+    }
+    updateProgress();
+  }
+  
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('[data-id]');
+    if (card) toggleItem(card.dataset.id);
+  });
+  
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('¿Reiniciar todo el progreso? Esta acción no se puede deshacer.')) {
+      state = { completed: {} };
+      saveState();
+      renderMuseums();
+      renderSelfies();
+      updateProgress();
+      showToast('Progreso reiniciado');
+    }
+  });
+  
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+  
+  function sparkle(el) {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ['#ffd700', '#ff6b9d', '#4ecdc4', '#95e1d3', '#ffffff'];
+    
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.getElementById('celebration').appendChild(p);
+      
+      const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.5;
+      const dist = 80 + Math.random() * 80;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      
+      p.animate([
+        { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg) scale(0)`, opacity: 0 }
+      ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+      
+      setTimeout(() => p.remove(), 1300);
+    }
+  }
+  
+  function celebrate() {
+    const container = document.getElementById('celebration');
+    const colors = ['#ffd700', '#ff6b9d', '#4ecdc4', '#95e1d3', '#ffffff'];
+    
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'confetti';
+        p.style.left = Math.random() * window.innerWidth + 'px';
+        p.style.top = '-20px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        container.appendChild(p);
+        
+        p.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random()*720}deg)`, opacity: 0 }
+        ], { duration: 2500 + Math.random() * 1500, easing: 'linear' });
+        
+        setTimeout(() => p.remove(), 4000);
+      }, i * 30);
+    }
+    
+    setTimeout(() => showToast('🎉 ¡Completaste toda la ruta!'), 300);
+  }
+  
+  function createStars() {
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2 + 1;
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = Math.random() * 4 + 's';
+      s.style.animationDuration = (3 + Math.random() * 3) + 's';
+      starsContainer.appendChild(s);
+    }
+  }
+  
+  createStars();
+  renderMuseums();
+  renderSelfies();
+  updateProgress();
+</script>
+
+</body>
+</html>
